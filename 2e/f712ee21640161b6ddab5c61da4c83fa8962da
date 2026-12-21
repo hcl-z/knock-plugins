@@ -1,0 +1,79 @@
+.github/workflows/marketplace.yml
+  s_881fde7adf1cf0::t_468b27f8f56bf1 1-28
+.gitignore
+  s_881fde7adf1cf0::t_af01f49803eb7a 1-2
+README.md
+  s_881fde7adf1cf0::t_88b06e33215a4a 1-46
+marketplace.json
+  s_881fde7adf1cf0::t_db41ef45bcf140 1-95
+nsh.json
+  s_881fde7adf1cf0::t_60c20476cf7cca 1-15
+plugins/com.example.plugins.clipboard/plugin.json
+  s_881fde7adf1cf0::t_1cac668ea153fd 1-38
+plugins/com.example.plugins.clipboard/src/.nsh/tsconfig.json
+  s_881fde7adf1cf0::t_b86492d246cd18 1-28
+plugins/com.example.plugins.clipboard/src/.nsh/types/fs/promises.d.ts
+  s_881fde7adf1cf0::t_c724f70e4c56ea 1-117
+plugins/com.example.plugins.clipboard/src/.nsh/types/net.d.ts
+  s_881fde7adf1cf0::t_b4451d3ffa3694 1-34
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh-icon-lucide.d.ts
+  s_881fde7adf1cf0::t_b1788a482a11bb 1-2
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh-icon-lucide/native.d.ts
+  s_881fde7adf1cf0::t_d7b995bae5664e 1-2
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh-icon.d.ts
+  s_881fde7adf1cf0::t_d36e34aafd2599 1-18
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/assets.d.ts
+  s_881fde7adf1cf0::t_f52e1ec6eaf9dd 1-121
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/base/plot.d.ts
+  s_881fde7adf1cf0::t_5a6a36663537f2 1-606
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/desktop.d.ts
+  s_881fde7adf1cf0::t_38b0aac4fd18f0 1-731
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/extensions.d.ts
+  s_881fde7adf1cf0::t_7f82375f3ae84d 1-49
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/globals.d.ts
+  s_881fde7adf1cf0::t_81058538111c01 1-566
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/i18n.d.ts
+  s_881fde7adf1cf0::t_a22223fee535a1 1-59
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/index.d.ts
+  s_881fde7adf1cf0::t_db7f142c4bc53f 1-2350
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/jsx-runtime.d.ts
+  s_881fde7adf1cf0::t_27b02f6d2d0163 1-3
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/mobile.d.ts
+  s_881fde7adf1cf0::t_8ded23df8e2f43 1-150
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/test.d.ts
+  s_881fde7adf1cf0::t_5819776e279bf7 1-861
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/tokens.d.ts
+  s_881fde7adf1cf0::t_c30d974d193912 1-39
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/translations.d.ts
+  s_881fde7adf1cf0::t_6d6cc09dcdd939 1-2
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/types.d.ts
+  s_881fde7adf1cf0::t_89b425459ebb49 1-1849
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/updater.d.ts
+  s_881fde7adf1cf0::t_02e9054dba715d 1-168
+plugins/com.example.plugins.clipboard/src/.nsh/types/nsh/web.d.ts
+  s_881fde7adf1cf0::t_a3dfa91b07790c 1-40
+plugins/com.example.plugins.clipboard/src/.nsh/types/os.d.ts
+  s_881fde7adf1cf0::t_6017be15c264db 1-26
+plugins/com.example.plugins.clipboard/src/.nsh/types/process.d.ts
+  s_881fde7adf1cf0::t_1698d0b49c7b7c 1-117
+plugins/com.example.plugins.clipboard/src/.nsh/types/standard/index.d.ts
+  s_881fde7adf1cf0::t_2859aefb168d00 1-170
+plugins/com.example.plugins.clipboard/src/.nsh/types/standard/llrt-sources.d.ts
+  s_881fde7adf1cf0::t_b3b8850648de4e 1-3788
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "2ef712ee21640161b6ddab5c61da4c83fa8962da",
+  "prompts": {},
+  "sessions": {
+    "s_881fde7adf1cf0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d5ec8ff-aacc-4315-a1b0-ae209b148cba",
+        "model": "dtmaas/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "hcl-z <1401859664@qq.com>"
+    }
+  }
+}

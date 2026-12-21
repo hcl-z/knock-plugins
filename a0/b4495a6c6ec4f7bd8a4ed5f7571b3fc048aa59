@@ -1,0 +1,72 @@
+.github/workflows/marketplace.yml
+  s_881fde7adf1cf0::t_468b27f8f56bf1 1-28
+plugins/com.example.plugins.clipboard/plugin.json
+  s_881fde7adf1cf0::t_1cac668ea153fd 1-38
+.gitignore
+  s_881fde7adf1cf0::t_e0dd6b5f13bc2c 2
+  s_881fde7adf1cf0::t_af01f49803eb7a 1,3
+README.md
+  s_881fde7adf1cf0::t_88b06e33215a4a 1-46
+marketplace.json
+  s_881fde7adf1cf0::t_db41ef45bcf140 1-95
+nsh.json
+  s_881fde7adf1cf0::t_60c20476cf7cca 1-15
+plugins/com.example.plugins.clipboard/src/History.tsx
+  s_881fde7adf1cf0::t_61d53897adafc1 1-306
+plugins/com.example.plugins.clipboard/src/Service.tsx
+  s_881fde7adf1cf0::t_59629ae2b5646e 1-90
+plugins/com.example.plugins.clipboard/src/icons.ts
+  s_881fde7adf1cf0::t_0acc0030586bcd 1-12
+plugins/com.example.plugins.clipboard/src/store.ts
+  s_881fde7adf1cf0::t_70a334b48a5ca6 1-68
+plugins/com.example.plugins.json/plugin.json
+  s_881fde7adf1cf0::t_6e1fd2279d5440 1-148
+plugins/com.example.plugins.json/src/Format.tsx
+  s_881fde7adf1cf0::t_bf51c093ba7b3b 1-151
+plugins/com.example.plugins.json/src/FormatClipboard.tsx
+  s_881fde7adf1cf0::t_4927db00741e19 1-15
+plugins/com.example.plugins.json/src/Menu.tsx
+  s_881fde7adf1cf0::t_3e6230056ba8de 1-3
+plugins/com.example.plugins.json/src/Widget.tsx
+  s_881fde7adf1cf0::t_b76d02e2c5dc71 1-15
+plugins/com.example.plugins.tinypng/plugin.json
+  s_881fde7adf1cf0::t_38a16223142b7b 1-202
+plugins/com.example.plugins.tinypng/src/TinyPng.tsx
+  s_881fde7adf1cf0::t_d6a665d3f2997e 1-405
+plugins/com.example.plugins.tinypng/src/api.ts
+  s_881fde7adf1cf0::t_1beb8ebbd39843 1-109
+plugins/com.example.plugins.tinypng/src/files.ts
+  s_881fde7adf1cf0::t_9f3ffd00853aab 1-89
+plugins/com.example.plugins.tinypng/src/formats.ts
+  s_881fde7adf1cf0::t_283724ad6dcdee 1-59
+plugins/com.example.plugins.tinypng/src/icons.ts
+  s_881fde7adf1cf0::t_2add1251cba3ea 1-23
+plugins/com.example.plugins.tinypng/src/model.ts
+  s_881fde7adf1cf0::t_e913ca713dd845 1-94
+plugins/com.example.plugins.tinypng/src/state.ts
+  s_881fde7adf1cf0::t_dc65f087bcd863 1-679
+plugins/com.example.plugins.tinypng/src/ui.tsx
+  s_881fde7adf1cf0::t_ddfd7e20d691fb 1-346
+scripts/build.mjs
+  s_881fde7adf1cf0::t_36710f8e4d66de 1-128
+scripts/generate-marketplace.mjs
+  s_881fde7adf1cf0::t_1b31d5f68c7b93 1-145
+sdk/plugin-sdk.ts
+  s_881fde7adf1cf0::t_903d91fc3696ee 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "a0b4495a6c6ec4f7bd8a4ed5f7571b3fc048aa59",
+  "prompts": {},
+  "sessions": {
+    "s_881fde7adf1cf0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d5ec8ff-aacc-4315-a1b0-ae209b148cba",
+        "model": "dtmaas/deepseek-v4.1-flash-1214"
+      },
+      "human_author": null
+    }
+  }
+}

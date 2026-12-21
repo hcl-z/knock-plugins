@@ -1,6 +1,6 @@
 # knock-plugins
 
-[Knock](../) 启动器的插件仓库：插件源码、打包好的插件 zip，以及由 CI 生成的插件市场索引 `marketplace.json`。
+Knock 启动器的插件仓库：插件源码、打包好的插件 zip，以及由 CI 生成的插件市场索引 `marketplace.json`。
 
 ## 目录结构
 

@@ -1,0 +1,25 @@
+plugins/com.example.plugins.tinypng/src/model.ts
+  s_7531f9c1842ac5::t_a83bab667c611c 60
+plugins/com.example.plugins.tinypng/plugin.json
+  s_7531f9c1842ac5::t_8bcc74912a72d4 9-10
+marketplace.json
+  s_7531f9c1842ac5::t_403dea8962e458 3,105-106,128-129
+plugins/com.example.plugins.tinypng/src/TinyPng.tsx
+  s_7531f9c1842ac5::t_efa25fcaf0bebb 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "2b8575dc6092fb9d2df3fd9e6382aba8303ada81",
+  "prompts": {},
+  "sessions": {
+    "s_7531f9c1842ac5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c7854cff-8b7a-4554-b5a0-d62fe02b30bb",
+        "model": "dtmaas/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "hcl-z <1401859664@qq.com>"
+    }
+  }
+}

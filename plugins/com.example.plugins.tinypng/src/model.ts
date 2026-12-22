@@ -57,7 +57,6 @@ export type DropEvent = {
 
 export const COMMAND_FORMATS: Record<string, string | null> = {
   compress: null,
-  'compress-image': null,
 }
 
 export const CONVERT_OPTIONS: { label: string; value: string | null }[] = [

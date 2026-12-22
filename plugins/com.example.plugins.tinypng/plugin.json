@@ -6,7 +6,7 @@
   "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
   "author": "Example",
   "version": "1.0.0",
-  "build": 4,
+  "build": 5,
   "icon": "assets/compress/src/assets/tinypng.png",
   "categories": [
     "Utilities",
@@ -44,35 +44,25 @@
         "压缩图片",
         "图片压缩"
       ],
-      "trigger": {
-        "type": "files",
-        "fileType": "file",
-        "extensions": [
-          "png",
-          "jpg",
-          "jpeg",
-          "webp",
-          "avif",
-          "jxl"
-        ],
-        "label": "压缩图片"
-      }
-    },
-    {
-      "name": "compress-image",
-      "title": "TinyPNG 压缩图片",
-      "subtitle": "压缩剪贴板或触发传入的图片",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng",
-        "compress",
-        "压缩图片"
-      ],
-      "trigger": {
-        "type": "image",
-        "label": "压缩图片"
-      }
+      "trigger": [
+        {
+          "type": "files",
+          "fileType": "file",
+          "extensions": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "avif",
+            "jxl"
+          ],
+          "label": "压缩图片"
+        },
+        {
+          "type": "image",
+          "label": "压缩图片"
+        }
+      ]
     }
   ],
   "capabilities": {

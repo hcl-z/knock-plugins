@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T02:26:41.426Z",
+  "updatedAt": "2026-12-22T03:58:48.024Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -61,10 +61,10 @@
       "id": "com.example.plugins.screen",
       "name": "screen",
       "title": "屏幕工具",
-      "description": "屏幕截图（复制或保存为 PNG）和屏幕吸管取色",
+      "description": "屏幕选区截图、窗口截图和屏幕吸管取色",
       "author": "Example",
       "version": "1.0.0",
-      "build": 1,
+      "build": 5,
       "icon": "📸",
       "categories": [
         "Utilities"
@@ -79,17 +79,20 @@
         "屏幕截图",
         "取色",
         "吸管",
-        "颜色"
+        "颜色",
+        "窗口截图",
+        "选区截图",
+        "window screenshot"
       ],
       "permissions": [
         "屏幕与输入",
+        "子进程",
         "剪贴板",
-        "文件选择器",
         "文件访问"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.screen.zip",
-      "hash": "8c55c887fbe34b60ca7ea164e07a43d0e320bd4698c13ea5b3c521fc3e84c01b",
-      "size": 34664,
+      "hash": "7957ba57cf0a17953ebf69c0cdba7d6029c04eb1be0544dd9b9ffa063c685baf",
+      "size": 24908,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {

@@ -39,6 +39,10 @@ marketplace.json                         插件市场索引（CI 在合并后自
 - 包内包含每个命令的 `bundles/<命令名>.js`、小组件的 `bundles/widget-<名称>.js`、资源入口的 `bundles/resources.js`；
 - 目录名与 manifest 的 `id` 一致。
 
+## 本地开发源码快照
+
+只想在本机跑某一款插件时，直接进入 `plugins/<id>/` 运行 `knock dev` 或 `knock build`：`knock` 会自动生成 `nsh.json`、从 `github:hcl-z/knock` 引入 `knock-sdk` 并生成 `nsh.lock`（这些生成文件已加入 `.gitignore`，不需要提交）。
+
 ## 插件包
 
 - zip 内是 `plugin.json` 和 `bundles/<命令名>.js`（widget 是 `bundles/widget-<name>.js`，resources 是 `bundles/resources.js`）。

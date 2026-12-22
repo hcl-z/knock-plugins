@@ -3,10 +3,10 @@
   "id": "com.example.plugins.screen",
   "name": "screen",
   "title": "屏幕工具",
-  "description": "屏幕截图（复制或保存为 PNG）和屏幕吸管取色",
+  "description": "屏幕选区截图、窗口截图和屏幕吸管取色",
   "author": "Example",
   "version": "1.0.0",
-  "build": 1,
+  "build": 5,
   "icon": "📸",
   "categories": [
     "Utilities"
@@ -21,7 +21,10 @@
     "屏幕截图",
     "取色",
     "吸管",
-    "颜色"
+    "颜色",
+    "窗口截图",
+    "选区截图",
+    "window screenshot"
   ],
   "runtime": {
     "nsh": ">=0.10.0 <0.11.0"
@@ -30,18 +33,21 @@
     {
       "name": "capture",
       "title": "屏幕截图",
-      "subtitle": "截取屏幕并复制或保存为 PNG",
-      "description": "选择显示器截取当前屏幕，支持复制到剪贴板或保存为 PNG 文件",
+      "subtitle": "拖动选框截图并复制到剪贴板",
+      "description": "在屏幕上拖动选择区域，截图后自动复制到剪贴板",
       "icon": "📸",
-      "mode": "view",
-      "entry": "src/Capture.tsx",
+      "mode": "no-view",
+      "entry": "src/Capture.ts",
       "keywords": [
         "screenshot",
         "screen capture",
         "截图",
         "截屏",
-        "屏幕截图"
-      ]
+        "屏幕截图",
+        "选区截图",
+        "选框截图"
+      ],
+      "timeout": "5m"
     },
     {
       "name": "color-pick",
@@ -49,28 +55,48 @@
       "subtitle": "用系统吸管取色并复制十六进制颜色",
       "description": "打开系统吸管在屏幕任意位置取色，自动复制 #rrggbb 颜色值",
       "icon": "🎨",
-      "mode": "view",
-      "entry": "src/ColorPick.tsx",
+      "mode": "no-view",
+      "entry": "src/ColorPick.ts",
       "keywords": [
         "color picker",
         "screen color",
         "取色",
         "吸管",
         "颜色"
-      ]
+      ],
+      "timeout": "5m"
+    },
+    {
+      "name": "capture-window",
+      "title": "窗口截图",
+      "subtitle": "选择窗口截图并复制到剪贴板",
+      "description": "点击任意窗口截图，自动复制到剪贴板",
+      "icon": "🪟",
+      "mode": "no-view",
+      "entry": "src/Capture.ts",
+      "keywords": [
+        "window screenshot",
+        "window capture",
+        "窗口截图",
+        "窗口",
+        "截图"
+      ],
+      "timeout": "5m"
     }
   ],
   "capabilities": {
     "screen": {
-      "capture": true,
       "colorPick": true
     },
+    "process": {
+      "execute": [
+        "screencapture"
+      ]
+    },
     "clipboard": true,
-    "picker": true,
     "fs": {
       "write": [
-        "${homeDir}",
-        "${dataDir}"
+        "${homeDir}"
       ]
     }
   }

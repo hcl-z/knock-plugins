@@ -1,3 +1,7 @@
 .tmp/
 .nsh/
 .DS_Store
+plugins/*/nsh.json
+plugins/*/nsh.lock
+plugins/*/tsconfig.json
+plugins/*/dist/

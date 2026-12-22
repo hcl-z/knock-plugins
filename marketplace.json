@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T13:04:00.792Z",
+  "updatedAt": "2026-12-22T13:18:29.160Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -29,6 +29,35 @@
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.clipboard.zip",
       "hash": "0256cb98e16681283a7ca0809c3934d96ec994c8fd8031c9274a194ec26f1f4a",
       "size": 24159,
+      "minRuntime": ">=0.10.0 <0.11.0"
+    },
+    {
+      "id": "com.example.plugins.colorpick",
+      "name": "colorpick",
+      "title": "屏幕取色",
+      "description": "用系统吸管在屏幕任意位置取色并复制十六进制颜色",
+      "author": "Example",
+      "version": "1.0.0",
+      "build": 1,
+      "icon": "🎨",
+      "categories": [
+        "Utilities"
+      ],
+      "keywords": [
+        "color picker",
+        "screen color",
+        "eyedropper",
+        "取色",
+        "吸管",
+        "颜色"
+      ],
+      "permissions": [
+        "屏幕与输入",
+        "剪贴板"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.colorpick.zip",
+      "hash": "a83164e57388cc83b78d7514b4d14127f9f0f77d836fccc0995113fdd55ca6ce",
+      "size": 8375,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -61,10 +90,10 @@
       "id": "com.example.plugins.screen",
       "name": "screen",
       "title": "屏幕工具",
-      "description": "屏幕选区截图、窗口截图和屏幕吸管取色",
+      "description": "屏幕选区截图和窗口截图",
       "author": "Example",
-      "version": "1.0.0",
-      "build": 5,
+      "version": "1.0.1",
+      "build": 1,
       "icon": "📸",
       "categories": [
         "Utilities"
@@ -73,26 +102,21 @@
         "screen",
         "screenshot",
         "capture",
-        "color picker",
         "截屏",
         "截图",
         "屏幕截图",
-        "取色",
-        "吸管",
-        "颜色",
         "窗口截图",
         "选区截图",
         "window screenshot"
       ],
       "permissions": [
-        "屏幕与输入",
         "子进程",
         "剪贴板",
         "文件访问"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.screen.zip",
-      "hash": "7957ba57cf0a17953ebf69c0cdba7d6029c04eb1be0544dd9b9ffa063c685baf",
-      "size": 24908,
+      "hash": "0d1df5eb8c4514184d87264a00d4fb8a60f2837045f0b58c9467d223a3d23041",
+      "size": 17125,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {

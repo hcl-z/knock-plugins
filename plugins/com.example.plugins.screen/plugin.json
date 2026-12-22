@@ -3,10 +3,10 @@
   "id": "com.example.plugins.screen",
   "name": "screen",
   "title": "屏幕工具",
-  "description": "屏幕选区截图、窗口截图和屏幕吸管取色",
+  "description": "屏幕选区截图和窗口截图",
   "author": "Example",
-  "version": "1.0.0",
-  "build": 5,
+  "version": "1.0.1",
+  "build": 1,
   "icon": "📸",
   "categories": [
     "Utilities"
@@ -15,13 +15,9 @@
     "screen",
     "screenshot",
     "capture",
-    "color picker",
     "截屏",
     "截图",
     "屏幕截图",
-    "取色",
-    "吸管",
-    "颜色",
     "窗口截图",
     "选区截图",
     "window screenshot"
@@ -50,23 +46,6 @@
       "timeout": "5m"
     },
     {
-      "name": "color-pick",
-      "title": "屏幕取色",
-      "subtitle": "用系统吸管取色并复制十六进制颜色",
-      "description": "打开系统吸管在屏幕任意位置取色，自动复制 #rrggbb 颜色值",
-      "icon": "🎨",
-      "mode": "no-view",
-      "entry": "src/ColorPick.ts",
-      "keywords": [
-        "color picker",
-        "screen color",
-        "取色",
-        "吸管",
-        "颜色"
-      ],
-      "timeout": "5m"
-    },
-    {
       "name": "capture-window",
       "title": "窗口截图",
       "subtitle": "选择窗口截图并复制到剪贴板",
@@ -85,9 +64,6 @@
     }
   ],
   "capabilities": {
-    "screen": {
-      "colorPick": true
-    },
     "process": {
       "execute": [
         "screencapture"

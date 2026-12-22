@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "com.example.plugins.colorpick",
+  "name": "colorpick",
+  "title": "屏幕取色",
+  "description": "用系统吸管在屏幕任意位置取色并复制十六进制颜色",
+  "author": "Example",
+  "version": "1.0.0",
+  "build": 1,
+  "icon": "🎨",
+  "categories": [
+    "Utilities"
+  ],
+  "keywords": [
+    "color picker",
+    "screen color",
+    "eyedropper",
+    "取色",
+    "吸管",
+    "颜色"
+  ],
+  "runtime": {
+    "nsh": ">=0.10.0 <0.11.0"
+  },
+  "commands": [
+    {
+      "name": "color-pick",
+      "title": "屏幕取色",
+      "subtitle": "用系统吸管取色并复制十六进制颜色",
+      "description": "打开系统吸管在屏幕任意位置取色，自动复制 #rrggbb 颜色值",
+      "icon": "🎨",
+      "mode": "no-view",
+      "entry": "src/ColorPick.ts",
+      "keywords": [
+        "color picker",
+        "screen color",
+        "取色",
+        "吸管",
+        "颜色"
+      ],
+      "timeout": "5m"
+    }
+  ],
+  "capabilities": {
+    "screen": {
+      "colorPick": true
+    },
+    "clipboard": true
+  }
+}

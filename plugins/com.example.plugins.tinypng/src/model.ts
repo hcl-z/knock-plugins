@@ -57,11 +57,7 @@ export type DropEvent = {
 
 export const COMMAND_FORMATS: Record<string, string | null> = {
   compress: null,
-  'to-png': 'image/png',
-  'to-jpeg': 'image/jpeg',
-  'to-webp': 'image/webp',
-  'to-avif': 'image/avif',
-  'to-jxl': 'image/jxl',
+  'compress-image': null,
 }
 
 export const CONVERT_OPTIONS: { label: string; value: string | null }[] = [

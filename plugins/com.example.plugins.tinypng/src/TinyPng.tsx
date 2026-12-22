@@ -1,4 +1,5 @@
 import { mount, Text, View, Scroll, Image } from 'nsh'
+import './assets/tinypng.png'
 import { ICONS } from './icons'
 import { FORMATS, MIME_EXT } from './formats'
 import { expandPath } from './files'

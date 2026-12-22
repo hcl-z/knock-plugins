@@ -6,8 +6,8 @@
   "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
   "author": "Example",
   "version": "1.0.0",
-  "build": 3,
-  "icon": "🖼",
+  "build": 4,
+  "icon": "assets/compress/src/assets/tinypng.png",
   "categories": [
     "Utilities",
     "Photos"
@@ -73,67 +73,6 @@
         "type": "image",
         "label": "压缩图片"
       }
-    },
-    {
-      "name": "to-png",
-      "title": "TinyPNG 转 PNG",
-      "subtitle": "压缩并转换为 PNG",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng png",
-        "转png",
-        "压缩png"
-      ]
-    },
-    {
-      "name": "to-jpeg",
-      "title": "TinyPNG 转 JPEG",
-      "subtitle": "压缩并转换为 JPEG",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng jpeg",
-        "转jpeg",
-        "转jpg",
-        "压缩jpg"
-      ]
-    },
-    {
-      "name": "to-webp",
-      "title": "TinyPNG 转 WebP",
-      "subtitle": "压缩并转换为 WebP",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng webp",
-        "转webp",
-        "压缩webp"
-      ]
-    },
-    {
-      "name": "to-avif",
-      "title": "TinyPNG 转 AVIF",
-      "subtitle": "压缩并转换为 AVIF",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng avif",
-        "转avif",
-        "压缩avif"
-      ]
-    },
-    {
-      "name": "to-jxl",
-      "title": "TinyPNG 转 JXL",
-      "subtitle": "压缩并转换为 JXL",
-      "mode": "view",
-      "entry": "src/TinyPng.tsx",
-      "keywords": [
-        "tinypng jxl",
-        "转jxl",
-        "压缩jxl"
-      ]
     }
   ],
   "capabilities": {

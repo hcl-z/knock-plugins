@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T12:58:56.942Z",
+  "updatedAt": "2026-12-22T13:04:00.792Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -101,8 +101,8 @@
       "title": "TinyPNG 压缩图片",
       "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
       "author": "Example",
-      "version": "1.0.0",
-      "build": 5,
+      "version": "1.0.1",
+      "build": 1,
       "icon": "assets/compress/src/assets/tinypng.png",
       "categories": [
         "Utilities",
@@ -125,7 +125,7 @@
         "系统调用"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.tinypng.zip",
-      "hash": "eabe1d61a396ab06a56064787fef3661c47d72b03f0c1add9def2b223fedd04b",
+      "hash": "241cc7d7155a71206d8707cbfc3fa49bec0da59b0cffa79c9356ce12efb2f542",
       "size": 90129,
       "minRuntime": ">=0.10.0 <0.11.0"
     }

@@ -5,8 +5,8 @@
   "title": "TinyPNG 压缩图片",
   "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
   "author": "Example",
-  "version": "1.0.0",
-  "build": 5,
+  "version": "1.0.1",
+  "build": 1,
   "icon": "assets/compress/src/assets/tinypng.png",
   "categories": [
     "Utilities",

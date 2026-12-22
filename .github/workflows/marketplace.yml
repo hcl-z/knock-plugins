@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate marketplace.json
+      - name: Validate packages and generate marketplace.json
         run: node scripts/generate-marketplace.mjs
       - name: Commit marketplace.json
         run: |

@@ -6,7 +6,7 @@
   "description": "格式化、压缩 JSON，并把剪贴板里的 JSON 整理好写回去",
   "author": "Example",
   "version": "1.0.0",
-  "build": 1,
+  "build": 2,
   "icon": "{ }",
   "categories": [
     "Developer Tools"
@@ -76,16 +76,14 @@
           "description": "只覆盖 Format JSON 命令"
         }
       ],
-      "triggers": [
-        {
-          "type": "text",
-          "match": {
-            "pattern": "^\\s*[\\[{]",
-            "minLength": 2
-          },
-          "label": "格式化 JSON"
-        }
-      ]
+      "trigger": {
+        "type": "text",
+        "match": {
+          "pattern": "^\\s*[\\[{]",
+          "minLength": 2
+        },
+        "label": "格式化 JSON"
+      }
     },
     {
       "name": "format-clipboard",

@@ -1,5 +1,5 @@
 import { mount, Text, View } from 'nsh'
-import { commandContext } from '../../../sdk/plugin-sdk'
+import { commandContext } from 'knock-sdk'
 
 const context = commandContext()
 

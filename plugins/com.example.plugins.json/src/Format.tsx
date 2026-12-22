@@ -1,9 +1,9 @@
 import { mount, signal, Text, View, Scroll, Clipboard } from 'nsh'
 import { Input } from 'nsh/base'
-import { commandContext } from '../../../sdk/plugin-sdk'
+import { commandContext } from 'knock-sdk'
 
 const context = commandContext()
-const triggeredText = context.trigger?.type === 'text' ? context.trigger.text : ''
+const triggeredText = typeof context.input === 'string' ? context.input : ''
 const input = signal(String(context.arguments.text ?? '') || triggeredText)
 const output = signal('')
 const error = signal('')

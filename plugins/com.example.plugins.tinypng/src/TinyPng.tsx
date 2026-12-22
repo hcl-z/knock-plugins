@@ -368,12 +368,12 @@ function TinyPng() {
 const initialFormat = COMMAND_FORMATS[context.commandName] ?? null
 createPlaceholder(initialFormat)
 const initialPath = String(context.arguments.path ?? '').trim()
-const trigger = context.trigger
+const input = context.input
 const triggerPaths: string[] = []
-if (trigger?.type === 'files') {
-  for (const file of trigger.files) if (file.path) triggerPaths.push(file.path)
-} else if (trigger?.type === 'image' && trigger.image.path) {
-  triggerPaths.push(trigger.image.path)
+if (Array.isArray(input)) {
+  for (const file of input) if (file.path) triggerPaths.push(file.path)
+} else if (input && typeof input === 'object' && 'path' in input && input.path) {
+  triggerPaths.push(input.path)
 }
 if (initialPath || triggerPaths.length > 0) {
   const lines = initialPath
@@ -387,13 +387,13 @@ if (initialPath || triggerPaths.length > 0) {
     const entries = await collectPaths(lines)
     if (entries.length) await addEntries(entries, initialFormat ?? undefined)
   })()
-} else if (trigger?.type === 'image' && trigger.image.url) {
-  const imageUrl = trigger.image.url
+} else if (input && typeof input === 'object' && 'url' in input && input.url) {
+  const imageUrl = input.url
+  const mime = input.type ?? 'image/png'
   void (async () => {
     try {
       const response = await fetch(imageUrl)
       const buffer = new Uint8Array(await response.arrayBuffer())
-      const mime = trigger.image.type ?? 'image/png'
       const entries = [{ name: `image${MIME_EXT[mime] ?? '.png'}`, sourcePath: null, bytes: buffer, size: buffer.length }]
       await addEntries(entries, initialFormat ?? undefined)
     } catch {

@@ -1,5 +1,5 @@
 import { Clipboard } from 'nsh'
-import { runNoView } from '../../../sdk/plugin-sdk'
+import { runNoView } from 'knock-sdk'
 
 void runNoView(async () => {
   const text = (await Clipboard.readText()).trim()

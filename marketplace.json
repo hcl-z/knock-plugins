@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T07:44:14.314Z",
+  "updatedAt": "2026-12-22T01:08:51.163Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -9,7 +9,7 @@
       "description": "自动记录复制的文本和图片，随时搜索并再次复制",
       "author": "Example",
       "version": "1.0.0",
-      "build": 1,
+      "build": 2,
       "icon": "lucide:clipboard-list",
       "categories": [
         "Utilities"
@@ -27,7 +27,7 @@
         "插件存储"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.clipboard.zip",
-      "hash": "cc1bf223748955b8b55ce28addc190a36bb355ed4bda20259bd7657d7b110083",
+      "hash": "0256cb98e16681283a7ca0809c3934d96ec994c8fd8031c9274a194ec26f1f4a",
       "size": 24159,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
@@ -38,7 +38,7 @@
       "description": "格式化、压缩 JSON，并把剪贴板里的 JSON 整理好写回去",
       "author": "Example",
       "version": "1.0.0",
-      "build": 1,
+      "build": 2,
       "icon": "{ }",
       "categories": [
         "Developer Tools"
@@ -53,8 +53,43 @@
         "AI 工具"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.json.zip",
-      "hash": "91f407d3b290028e27fdecf1c28cf72c0a8eb768ed69112bffb58a858c91693a",
-      "size": 14837,
+      "hash": "ac199cd8d28ecdfaf81d2484763e0acc0138aee42fa59978763938d517569ed8",
+      "size": 30483,
+      "minRuntime": ">=0.10.0 <0.11.0"
+    },
+    {
+      "id": "com.example.plugins.screen",
+      "name": "screen",
+      "title": "屏幕工具",
+      "description": "屏幕截图（复制或保存为 PNG）和屏幕吸管取色",
+      "author": "Example",
+      "version": "1.0.0",
+      "build": 1,
+      "icon": "📸",
+      "categories": [
+        "Utilities"
+      ],
+      "keywords": [
+        "screen",
+        "screenshot",
+        "capture",
+        "color picker",
+        "截屏",
+        "截图",
+        "屏幕截图",
+        "取色",
+        "吸管",
+        "颜色"
+      ],
+      "permissions": [
+        "屏幕与输入",
+        "剪贴板",
+        "文件选择器",
+        "文件访问"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.screen.zip",
+      "hash": "8c55c887fbe34b60ca7ea164e07a43d0e320bd4698c13ea5b3c521fc3e84c01b",
+      "size": 34664,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -64,7 +99,7 @@
       "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
       "author": "Example",
       "version": "1.0.0",
-      "build": 1,
+      "build": 2,
       "icon": "🖼",
       "categories": [
         "Utilities",
@@ -87,8 +122,8 @@
         "系统调用"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.tinypng.zip",
-      "hash": "9e8893f8e59ab60538aa7cbddc33749a1b410179472b146380beb1c5b3e3252c",
-      "size": 358830,
+      "hash": "1c7e84427949a6f896668a7aa7a8323d1ecec6339b026c6c0b8c34d75ae05989",
+      "size": 439626,
       "minRuntime": ">=0.10.0 <0.11.0"
     }
   ]

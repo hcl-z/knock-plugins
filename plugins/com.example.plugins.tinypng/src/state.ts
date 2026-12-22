@@ -1,7 +1,7 @@
 import { signal, Storage, Clipboard, Picker, openUrl } from 'nsh'
 import { readFile, readdir, stat } from 'fs/promises'
 import { basename, dirname, join } from 'path'
-import { commandContext } from '../../../sdk/plugin-sdk'
+import { commandContext } from 'knock-sdk'
 import { compressImage } from './api'
 import { FORMATS, IMAGE_EXTENSIONS, MIME_EXT, formatBytes, imageReg, mimeOf, resolveTargets } from './formats'
 import {

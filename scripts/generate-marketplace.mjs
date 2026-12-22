@@ -32,6 +32,11 @@ const CAPABILITY_LABELS = {
   resources: '资源提供',
   mcp: 'MCP 服务器',
   skills: 'Agent Skills',
+  selection: '选中文本与前台窗口',
+  apps: '应用列表',
+  webview: '内嵌浏览器',
+  process: '子进程',
+  screen: '屏幕与输入',
 }
 
 function readZip(bytes) {
@@ -86,6 +91,45 @@ function hashFiles(files) {
   return hash.digest('hex')
 }
 
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`)
+      .join(',')}}`
+  }
+  return JSON.stringify(value)
+}
+
+function validatePackage(pluginId, sourceManifest, files) {
+  const manifestFile = files.find((file) => file.path === 'plugin.json')
+  if (!manifestFile) throw new Error(`${pluginId}: 包内缺少 plugin.json`)
+  let packaged
+  try {
+    packaged = JSON.parse(new TextDecoder().decode(manifestFile.bytes))
+  } catch {
+    throw new Error(`${pluginId}: 包内 plugin.json 不是合法 JSON`)
+  }
+  if (stableJson(sourceManifest) !== stableJson(packaged)) {
+    throw new Error(`${pluginId}: plugins/${pluginId}/plugin.json 与包内 plugin.json 不一致，请重新 knock build / knock publish`)
+  }
+  const paths = new Set(files.map((file) => file.path))
+  for (const command of sourceManifest.commands ?? []) {
+    if (!paths.has(`bundles/${command.name}.js`)) {
+      throw new Error(`${pluginId}: 包内缺少 bundles/${command.name}.js`)
+    }
+  }
+  for (const widget of sourceManifest.widgets ?? []) {
+    if (!paths.has(`bundles/widget-${widget.name}.js`)) {
+      throw new Error(`${pluginId}: 包内缺少 bundles/widget-${widget.name}.js`)
+    }
+  }
+  if (sourceManifest.resources && !paths.has('bundles/resources.js')) {
+    throw new Error(`${pluginId}: 包内缺少 bundles/resources.js`)
+  }
+}
+
 function permissionLabels(capabilities) {
   const labels = []
   for (const [key, value] of Object.entries(capabilities)) {
@@ -108,10 +152,17 @@ for (const dir of readdirSync(pluginsRoot).sort()) {
   }
   const packagePath = join(packagesRoot, `${manifest.id}.zip`)
   if (!existsSync(packagePath)) {
-    console.error(`缺少 ${manifest.id} 的包：${packagePath}（先运行 node scripts/build.mjs）`)
+    console.error(`缺少 ${manifest.id} 的包：${packagePath}（请在插件项目里运行 knock build 后通过 knock publish 提交）`)
     process.exit(1)
   }
   const zip = readFileSync(packagePath)
+  const files = readZip(zip)
+  try {
+    validatePackage(manifest.id, manifest, files)
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error))
+    process.exit(1)
+  }
   plugins.push({
     id: manifest.id,
     name: manifest.name,
@@ -125,7 +176,7 @@ for (const dir of readdirSync(pluginsRoot).sort()) {
     keywords: manifest.keywords ?? [],
     permissions: permissionLabels(manifest.capabilities ?? {}),
     downloadUrl: `${baseUrl}/${manifest.id}.zip`,
-    hash: hashFiles(readZip(zip)),
+    hash: hashFiles(files),
     size: zip.length,
     minRuntime: manifest.runtime?.nsh,
   })

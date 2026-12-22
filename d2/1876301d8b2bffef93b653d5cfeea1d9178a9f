@@ -1,0 +1,55 @@
+plugins/com.example.plugins.tinypng/src/TinyPng.tsx
+  s_881fde7adf1cf0::t_72934918104d05 371,373-376,390-392
+README.md
+  s_881fde7adf1cf0::t_ebd0ee0f06905e 3-5,10-12,18-22,25,28-32,34-40,50
+plugins/com.example.plugins.screen/src/Capture.tsx
+  s_881fde7adf1cf0::t_ab6a7179011bc5 1-13,15-20,22-24,28,31-44,47-58,61-64,67-75,78-94,98-102,105-151,153-155
+  s_881fde7adf1cf0::t_b12a201b83c144 25-27
+plugins/com.example.plugins.json/src/FormatClipboard.tsx
+  s_881fde7adf1cf0::t_72934918104d05 2
+plugins/com.example.plugins.json/src/Menu.tsx
+  s_881fde7adf1cf0::t_72934918104d05 1
+plugins/com.example.plugins.json/src/Widget.tsx
+  s_881fde7adf1cf0::t_72934918104d05 2
+marketplace.json
+  s_881fde7adf1cf0::t_7d70f402181961 3,30
+  s_881fde7adf1cf0::t_3ff5e27aeeb205 56-90,125-126
+  s_881fde7adf1cf0::t_9d5bec050f3ca0 12,41,102
+  s_881fde7adf1cf0::t_2b97e3c367bfb1 91-92
+plugins/com.example.plugins.screen/plugin.json
+  s_881fde7adf1cf0::t_ee5bc8572a1768 2-7,10-27,29-62,64-75
+plugins/com.example.plugins.tinypng/plugin.json
+  s_881fde7adf1cf0::t_24cdb5e17e114a 9,55-83,212
+plugins/com.example.plugins.clipboard/plugin.json
+  s_881fde7adf1cf0::t_24cdb5e17e114a 9
+.github/workflows/marketplace.yml
+  s_881fde7adf1cf0::t_37374349ca69ac 16
+plugins/com.example.plugins.json/plugin.json
+  s_881fde7adf1cf0::t_24cdb5e17e114a 9,79-86,146
+plugins/com.example.plugins.tinypng/src/state.ts
+  s_881fde7adf1cf0::t_72934918104d05 4
+scripts/generate-marketplace.mjs
+  s_881fde7adf1cf0::t_a332ffd0b5ce9c 35-39
+  s_881fde7adf1cf0::t_982018088c6b04 94-132,155,159-165,179
+plugins/com.example.plugins.screen/src/ColorPick.tsx
+  s_881fde7adf1cf0::t_7aacb63844448c 1-8,11-84
+  s_881fde7adf1cf0::t_b12a201b83c144 9-10
+plugins/com.example.plugins.json/src/Format.tsx
+  s_881fde7adf1cf0::t_72934918104d05 3,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "d21876301d8b2bffef93b653d5cfeea1d9178a9f",
+  "prompts": {},
+  "sessions": {
+    "s_881fde7adf1cf0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d5ec8ff-aacc-4315-a1b0-ae209b148cba",
+        "model": "dtmaas/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "hcl-z <1401859664@qq.com>"
+    }
+  }
+}

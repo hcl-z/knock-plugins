@@ -1,7 +1,7 @@
-import { signal, Storage, Clipboard, Picker, openUrl } from 'nsh'
+import { Picker, Storage } from 'nsh'
 import { readFile, readdir, stat } from 'fs/promises'
 import { basename, dirname, join } from 'path'
-import { commandContext } from 'knock-sdk'
+import { commandContext, copyFiles, openUrl, signal } from 'knock-sdk'
 import { compressImage } from './api'
 import { FORMATS, IMAGE_EXTENSIONS, MIME_EXT, formatBytes, imageReg, mimeOf, resolveTargets } from './formats'
 import {
@@ -14,10 +14,8 @@ import {
   scanFolder,
 } from './files'
 import {
-  COLOR,
   COMMAND_FORMATS,
   CONVERT_OPTIONS,
-  TOAST_STYLE,
   CONSENT_KEY,
   LARGE_BATCH,
   type Batch,
@@ -273,29 +271,45 @@ export function closeTab(idx: number) {
   active.set(nextActive)
 }
 
+function addMonths(date: Date, months: number): Date {
+  const result = new Date(date.getTime())
+  const day = result.getDate()
+  result.setDate(1)
+  result.setMonth(result.getMonth() + months)
+  const last = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate()
+  result.setDate(Math.min(day, last))
+  return result
+}
+
+function differenceInMonths(later: Date, earlier: Date): number {
+  let months = (later.getFullYear() - earlier.getFullYear()) * 12 + (later.getMonth() - earlier.getMonth())
+  if (months === 0) return 0
+  if (later.getTime() < addMonths(earlier, months).getTime()) months -= 1
+  else if (later.getTime() >= addMonths(earlier, months + 1).getTime()) months += 1
+  return months
+}
+
 export function fromNow(date: number): string {
-  const diff = Math.max(0, Date.now() - date)
-  const seconds = Math.floor(diff / 1000)
-  if (seconds < 5) return '不到 5 秒前'
-  if (seconds < 10) return '不到 10 秒前'
-  if (seconds < 60) return `${seconds} 秒前`
-  const minutes = Math.floor(diff / 60000)
-  if (minutes < 2) return '1 分钟前'
+  const now = new Date()
+  const earlier = new Date(date)
+  const seconds = Math.trunc((now.getTime() - earlier.getTime()) / 1000)
+  const minutes = Math.round(seconds / 60)
+  const minutesInDay = 1440
+  const minutesInMonth = 43200
+  if (minutes < 2) return minutes === 0 ? '不到 1 分钟前' : '1 分钟前'
   if (minutes < 45) return `${minutes} 分钟前`
   if (minutes < 90) return '大约 1 小时前'
-  const hours = Math.floor(diff / 3600000)
-  if (hours < 24) return `大约 ${hours} 小时前`
-  const days = Math.floor(diff / 86400000)
-  if (days < 2) return '1 天前'
-  if (days < 30) return `${days} 天前`
-  const months = Math.floor(days / 30)
-  if (months < 2) return '大约 1 个月前'
-  if (months < 12) return `${months} 个月前`
-  const years = Math.floor(days / 365)
-  if (years < 2) return '大约 1 年前'
-  if (years < 3) return '大约 2 年前'
-  if (years < 5) return `${years} 年前`
-  return `超过 ${years} 年前`
+  if (minutes < minutesInDay) return `大约 ${Math.round(minutes / 60)} 小时前`
+  if (minutes < 2520) return '1 天前'
+  if (minutes < minutesInMonth) return `${Math.round(minutes / minutesInDay)} 天前`
+  if (minutes < minutesInMonth * 2) return `大约 ${Math.round(minutes / minutesInMonth)} 个月前`
+  const months = differenceInMonths(now, earlier)
+  if (months < 12) return `${Math.round(minutes / minutesInMonth)} 个月前`
+  const monthsSinceStartOfYear = months % 12
+  const years = Math.trunc(months / 12)
+  if (monthsSinceStartOfYear < 3) return `大约 ${years} 年前`
+  if (monthsSinceStartOfYear < 9) return `超过 ${years} 年前`
+  return `将近 ${years + 1} 年前`
 }
 
 export function tabLabel(batch: Batch, idx: number, total: number): string {
@@ -553,17 +567,9 @@ export async function retryFailed(date: number) {
 export function copyItem(date: number, id: number) {
   const item = getItem(date, id)
   if (!item || item.progress < 1 || !item.outputPath) return
-  void (async () => {
-    try {
-      const bytes = await readFile(item.outputPath)
-      const mime = mimeOf(item.outputPath) ?? item.mime
-      const dataUrl = `data:${mime};base64,${Buffer.from(bytes).toString('base64')}`
-      await Clipboard.writeImage(dataUrl)
-      showToast('success', '复制成功！')
-    } catch {
-      showToast('error', '复制失败！')
-    }
-  })()
+  void copyFiles([item.outputPath])
+    .then(() => showToast('success', '复制成功！'))
+    .catch(() => showToast('error', '复制失败！'))
 }
 
 export function copyAll(date: number) {
@@ -574,7 +580,7 @@ export function copyAll(date: number) {
       const names = await readdir(batch.outputDir)
       const files = names.map((name) => join(batch.outputDir, name))
       if (!files.length) throw new Error('empty')
-      await Clipboard.writeText(files.join('\n'))
+      await copyFiles(files)
       showToast('success', '复制成功！')
     } catch {
       showToast('error', '复制失败！')

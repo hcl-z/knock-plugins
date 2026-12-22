@@ -1,5 +1,7 @@
-import { ICONS } from './icons'
 import { FORMATS } from './formats'
+import type { ToastKind } from './theme'
+
+export type { ToastKind } from './theme'
 
 export type Item = {
   id: number
@@ -31,7 +33,6 @@ export type Batch = {
 export type NewEntry = { name: string; sourcePath: string | null; bytes: Uint8Array; size: number }
 export type ConfirmAction = 'confirm' | 'cancel' | 'close'
 export type ButtonKind = 'primary' | 'warning' | 'default'
-export type ToastKind = 'success' | 'error' | 'info' | 'warning'
 
 export type DialogButton = { label: string; kind: ButtonKind; onPress: () => void }
 
@@ -54,21 +55,6 @@ export type DropEvent = {
   links: string[]
 }
 
-export const COLOR = {
-  primary: '#409eff',
-  success: '#67c23a',
-  warning: '#e6a23c',
-  danger: '#f56c6c',
-  textPrimary: '#303133',
-  textRegular: '#606266',
-  textSecondary: '#909399',
-  placeholder: '#a8abb2',
-  border: '#dcdfe6',
-  fillLight: '#f5f7fa',
-  fillDark: '#ebedf0',
-  activeTab: '#90caf9',
-}
-
 export const COMMAND_FORMATS: Record<string, string | null> = {
   compress: null,
   'to-png': 'image/png',
@@ -82,13 +68,6 @@ export const CONVERT_OPTIONS: { label: string; value: string | null }[] = [
   { label: '原格式', value: null },
   ...FORMATS.map((format) => ({ label: format.label, value: format.mime })),
 ]
-
-export const TOAST_STYLE: Record<ToastKind, { bg: string; border: string; color: string; icon: string }> = {
-  success: { bg: '#f0f9eb', border: '#e1f3d8', color: '#67c23a', icon: ICONS.circle_check },
-  error: { bg: '#fef0f0', border: '#fde2e2', color: '#f56c6c', icon: ICONS.circle_x },
-  info: { bg: '#f4f4f5', border: '#e9e9eb', color: '#909399', icon: ICONS.info },
-  warning: { bg: '#fdf6ec', border: '#faecd8', color: '#e6a23c', icon: ICONS.triangle_alert },
-}
 
 export const CONSENT_KEY = 'tinypng-upload-consent'
 export const LARGE_BATCH = 20

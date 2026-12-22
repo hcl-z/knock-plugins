@@ -1,7 +1,8 @@
 import { Image, Text, View } from 'nsh'
 import { ICONS } from './icons'
 import { formatBytes } from './formats'
-import { COLOR, type ButtonKind, type Item } from './model'
+import { COLOR } from './theme'
+import type { ButtonKind, Item } from './model'
 import {
   cancelItem,
   compressOne,
@@ -25,26 +26,36 @@ export function buttonStyle(kind: ButtonKind, disabled: boolean) {
     flexShrink: 0,
   }
   if (kind === 'primary') {
-    const bg = disabled ? '#a0cfff' : COLOR.primary
+    const bg = disabled ? COLOR.colorPrimaryLight5 : COLOR.colorPrimary
     return { ...base, backgroundColor: bg, borderColor: bg }
   }
   if (kind === 'warning') {
-    const bg = disabled ? '#f3d19e' : COLOR.warning
+    const bg = disabled ? COLOR.colorWarningLight5 : COLOR.colorWarning
     return { ...base, backgroundColor: bg, borderColor: bg }
   }
-  return { ...base, backgroundColor: '#ffffff', borderColor: COLOR.border }
+  if (disabled) {
+    return {
+      ...base,
+      backgroundColor: COLOR.fillColorBlank,
+      borderColor: COLOR.borderColorLight,
+    }
+  }
+  return { ...base, backgroundColor: COLOR.fillColorBlank, borderColor: COLOR.borderColor }
 }
 
 export function buttonHoverStyle(kind: ButtonKind, disabled: boolean) {
   if (disabled) return undefined
-  if (kind === 'primary') return { backgroundColor: '#66b1ff', borderColor: '#66b1ff' }
-  if (kind === 'warning') return { backgroundColor: '#ebb563', borderColor: '#ebb563' }
-  return { backgroundColor: '#ecf5ff', borderColor: '#c6e2ff' }
+  if (kind === 'primary') return { backgroundColor: COLOR.colorPrimaryLight3, borderColor: COLOR.colorPrimaryLight3 }
+  if (kind === 'warning') return { backgroundColor: COLOR.colorWarningLight3, borderColor: COLOR.colorWarningLight3 }
+  return {
+    backgroundColor: COLOR.colorPrimaryLight9,
+    borderColor: COLOR.colorPrimaryLight7,
+  }
 }
 
 export function buttonTextColor(kind: ButtonKind, disabled: boolean): string {
-  if (kind === 'default') return disabled ? COLOR.placeholder : COLOR.textRegular
-  return '#ffffff'
+  if (kind === 'default') return disabled ? COLOR.textDisabled : COLOR.textRegular
+  return COLOR.white
 }
 
 export function renderButton(
@@ -61,8 +72,8 @@ export function renderButton(
       style={{ ...buttonStyle(kind, disabled), marginLeft }}
     >
       <Text
-        hoverStyle={kind === 'default' && !disabled ? { color: COLOR.primary } : undefined}
-        style={{ fontSize: 14, lineHeight: 14, color: buttonTextColor(kind, disabled) }}
+        hoverStyle={kind === 'default' && !disabled ? { color: COLOR.colorPrimary } : undefined}
+        style={{ fontSize: 14, lineHeight: 14, fontWeight: 500, color: buttonTextColor(kind, disabled) }}
       >
         {label}
       </Text>
@@ -110,8 +121,7 @@ export function renderRow(date: number, item: Item, idx: number) {
     : ''
   const overlay = item.error || item.canceled || Boolean(item.conflict)
   const overlayMsg = item.canceled ? '已取消' : item.conflict || item.msg
-  const cancelDisabled =
-    item.progress === 1 || item.canceled || item.error || Boolean(item.conflict)
+  const cancelDisabled = item.progress === 1 || item.canceled || item.error || Boolean(item.conflict)
   const copyDisabled = item.progress < 1
   const replaceDisabled = item.progress < 1 || item.replaced
   const progressWidth = `${item.progress * 100}%` as `${number}%`
@@ -123,7 +133,7 @@ export function renderRow(date: number, item: Item, idx: number) {
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 20,
-        backgroundColor: idx % 2 === 1 ? COLOR.fillDark : '#ffffff',
+        backgroundColor: idx % 2 === 1 ? COLOR.fillColorDark : 'transparent',
       }}
     >
       <View
@@ -136,6 +146,8 @@ export function renderRow(date: number, item: Item, idx: number) {
           borderRadius: 2,
           backgroundImage:
             'linear-gradient(to right, #4ae3e7 33.3%, #29a9ef 33.4%, #29a9ef 66.3%, #0b73f7 66.4%)',
+          transitionProperty: 'width',
+          transitionDuration: '0.5s',
         }}
       />
       {item.previewFailed || !item.thumbUrl ? (
@@ -144,7 +156,7 @@ export function renderRow(date: number, item: Item, idx: number) {
             width: 30,
             height: 30,
             borderRadius: 4,
-            backgroundColor: COLOR.fillDark,
+            backgroundColor: COLOR.fillColorDark,
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
@@ -185,7 +197,11 @@ export function renderRow(date: number, item: Item, idx: number) {
           flexShrink: 0,
           textAlign: 'center',
           fontSize: 14,
-          color: sizeDelta ? (sizeDelta.startsWith('+') ? COLOR.danger : COLOR.success) : COLOR.textPrimary,
+          color: sizeDelta
+            ? sizeDelta.startsWith('+')
+              ? COLOR.colorDanger
+              : COLOR.colorSuccess
+            : COLOR.textPrimary,
         }}
       >
         {sizeDelta || '-'}
@@ -194,28 +210,19 @@ export function renderRow(date: number, item: Item, idx: number) {
         onPress={cancelDisabled ? undefined : () => cancelItem(date, item.id)}
         style={{ marginHorizontal: 4, padding: 5, flexShrink: 0 }}
       >
-        <Image
-          src={ICONS.circle_x}
-          style={{ width: 22, height: 22, tintColor: cancelDisabled ? COLOR.placeholder : COLOR.textPrimary }}
-        />
+        <Image src={ICONS.close_circle} style={{ width: 22, height: 22, tintColor: COLOR.textPrimary }} />
       </View>
       <View
         onPress={copyDisabled ? undefined : () => copyItem(date, item.id)}
         style={{ marginHorizontal: 4, padding: 5, flexShrink: 0 }}
       >
-        <Image
-          src={ICONS.copy}
-          style={{ width: 22, height: 22, tintColor: copyDisabled ? COLOR.placeholder : COLOR.textPrimary }}
-        />
+        <Image src={ICONS.copy} style={{ width: 22, height: 22, tintColor: COLOR.textPrimary }} />
       </View>
       <View
         onPress={replaceDisabled ? undefined : () => handleReplace(date, item.id)}
         style={{ marginHorizontal: 4, padding: 5, flexShrink: 0 }}
       >
-        <Image
-          src={ICONS.arrow_right_left}
-          style={{ width: 22, height: 22, tintColor: replaceDisabled ? COLOR.placeholder : COLOR.textPrimary }}
-        />
+        <Image src={ICONS.image_sync} style={{ width: 22, height: 22, tintColor: COLOR.textPrimary }} />
       </View>
       {overlay ? (
         <View
@@ -237,7 +244,7 @@ export function renderRow(date: number, item: Item, idx: number) {
           </Text>
           {!item.conflict ? (
             <View onPress={() => void compressOne(date, item.id)} style={{ padding: 4 }}>
-              <Image src={ICONS.refresh_cw} style={{ width: 22, height: 22, tintColor: '#cccccc' }} />
+              <Image src={ICONS.sync} style={{ width: 22, height: 22, tintColor: '#cccccc' }} />
             </View>
           ) : null}
         </View>
@@ -249,7 +256,7 @@ export function renderRow(date: number, item: Item, idx: number) {
 export function renderFooter(date: number, items: Item[]) {
   const total = computeTotal(items)
   const ratioColor =
-    total.reduce > 0 ? COLOR.success : total.reduce < 0 ? COLOR.danger : COLOR.textPrimary
+    total.reduce > 0 ? COLOR.colorSuccess : total.reduce < 0 ? COLOR.colorDanger : COLOR.textPrimary
   const ratioSign = total.reduce > 0 ? '-' : total.reduce < 0 ? '+' : ''
   const progressWidth = `${total.progress * 100}%` as `${number}%`
   return (
@@ -260,7 +267,6 @@ export function renderFooter(date: number, items: Item[]) {
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 10,
-        backgroundColor: '#ffffff',
       }}
     >
       <View
@@ -272,6 +278,8 @@ export function renderFooter(date: number, items: Item[]) {
           height: 5,
           borderRadius: 2,
           backgroundColor: COLOR.activeTab,
+          transitionProperty: 'width',
+          transitionDuration: '0.5s',
         }}
       />
       <Text
@@ -294,13 +302,13 @@ export function renderFooter(date: number, items: Item[]) {
       <Text
         style={{
           fontSize: 14,
-          color: total.failed > 0 ? COLOR.danger : COLOR.textSecondary,
+          color: total.failed > 0 ? COLOR.colorDanger : COLOR.textSecondary,
           marginLeft: 16,
           flexShrink: 0,
         }}
       >
         {'失败 '}
-        <Text style={{ color: total.failed > 0 ? COLOR.danger : COLOR.textPrimary }}>{total.failed}</Text>
+        <Text style={{ color: total.failed > 0 ? COLOR.colorDanger : COLOR.textPrimary }}>{total.failed}</Text>
       </Text>
       <View style={{ flex: 1, minWidth: 0 }} />
       <Text

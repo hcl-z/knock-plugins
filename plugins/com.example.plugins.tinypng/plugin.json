@@ -6,7 +6,7 @@
   "description": "用 TinyPNG 批量压缩 PNG / JPEG / WebP / AVIF / JXL 图片，可转换格式并覆盖原图",
   "author": "Example",
   "version": "1.0.0",
-  "build": 2,
+  "build": 3,
   "icon": "🖼",
   "categories": [
     "Utilities",
@@ -43,14 +43,6 @@
         "compress",
         "压缩图片",
         "图片压缩"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ],
       "trigger": {
         "type": "files",
@@ -92,14 +84,6 @@
         "tinypng png",
         "转png",
         "压缩png"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ]
     },
     {
@@ -113,14 +97,6 @@
         "转jpeg",
         "转jpg",
         "压缩jpg"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ]
     },
     {
@@ -133,14 +109,6 @@
         "tinypng webp",
         "转webp",
         "压缩webp"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ]
     },
     {
@@ -153,14 +121,6 @@
         "tinypng avif",
         "转avif",
         "压缩avif"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ]
     },
     {
@@ -173,14 +133,6 @@
         "tinypng jxl",
         "转jxl",
         "压缩jxl"
-      ],
-      "arguments": [
-        {
-          "name": "path",
-          "title": "图片或文件夹路径",
-          "type": "text",
-          "placeholder": "留空则在界面里选择；多个路径用换行分隔"
-        }
       ]
     }
   ],

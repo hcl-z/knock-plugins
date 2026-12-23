@@ -1,0 +1,8 @@
+{
+  "name": "com.example.plugins.qrcode",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "uqr": "^0.1.3"
+  }
+}

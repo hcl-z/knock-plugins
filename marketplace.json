@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T13:18:29.160Z",
+  "updatedAt": "2026-12-23T13:34:03.390Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -27,8 +27,8 @@
         "插件存储"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.clipboard.zip",
-      "hash": "0256cb98e16681283a7ca0809c3934d96ec994c8fd8031c9274a194ec26f1f4a",
-      "size": 24159,
+      "hash": "32522611d13619f0e084f0b42dcd1aacc07c937efa44ae269d7ee7ad9d0149ec",
+      "size": 24149,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -56,8 +56,8 @@
         "剪贴板"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.colorpick.zip",
-      "hash": "a83164e57388cc83b78d7514b4d14127f9f0f77d836fccc0995113fdd55ca6ce",
-      "size": 8375,
+      "hash": "be54648153cfc73750d28c26a1cb21dc403f1b00b2371049c1cc92fa6f064938",
+      "size": 8545,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -82,8 +82,36 @@
         "AI 工具"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.json.zip",
-      "hash": "ac199cd8d28ecdfaf81d2484763e0acc0138aee42fa59978763938d517569ed8",
-      "size": 30483,
+      "hash": "39bb7c684e1c450406e73674f74dacd32204e0803dc5ff5fe9346db0ec201261",
+      "size": 30783,
+      "minRuntime": ">=0.10.0 <0.11.0"
+    },
+    {
+      "id": "com.example.plugins.qrcode",
+      "name": "qrcode",
+      "title": "二维码",
+      "description": "把文本或链接生成二维码，左侧保留历史记录，右侧预览并复制",
+      "author": "Example",
+      "version": "1.0.0",
+      "build": 1,
+      "icon": "🔳",
+      "categories": [
+        "Utilities"
+      ],
+      "keywords": [
+        "qrcode",
+        "qr",
+        "二维码",
+        "条码",
+        "生成二维码"
+      ],
+      "permissions": [
+        "剪贴板",
+        "插件存储"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.qrcode.zip",
+      "hash": "ca8c8679bb7a223886d711e88fdfeed9a7c918bc02de17ece1619cfe960e3009",
+      "size": 48288,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -115,8 +143,8 @@
         "文件访问"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.screen.zip",
-      "hash": "0d1df5eb8c4514184d87264a00d4fb8a60f2837045f0b58c9467d223a3d23041",
-      "size": 17125,
+      "hash": "c582a420d7e732f6dee0c5b314db77dfe5f2a19f60db98e5ec5f09eb69951ac7",
+      "size": 17465,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {
@@ -149,8 +177,8 @@
         "系统调用"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.tinypng.zip",
-      "hash": "241cc7d7155a71206d8707cbfc3fa49bec0da59b0cffa79c9356ce12efb2f542",
-      "size": 90129,
+      "hash": "c72dd11d80d454ceec1fee80afab3e9760c6202761163acedc7bb86d989a4bb5",
+      "size": 90319,
       "minRuntime": ">=0.10.0 <0.11.0"
     }
   ]

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "com.example.plugins.qrcode",
+  "name": "qrcode",
+  "title": "二维码",
+  "description": "把文本或链接生成二维码，左侧保留历史记录，右侧预览并复制",
+  "author": "Example",
+  "version": "1.0.0",
+  "build": 1,
+  "icon": "🔳",
+  "categories": ["Utilities"],
+  "keywords": ["qrcode", "qr", "二维码", "条码", "生成二维码"],
+  "runtime": { "nsh": ">=0.10.0 <0.11.0" },
+  "preferences": [
+    {
+      "name": "ecc",
+      "title": "容错级别",
+      "type": "dropdown",
+      "data": [
+        { "title": "低（约 7%）", "value": "L" },
+        { "title": "中（约 15%）", "value": "M" },
+        { "title": "较高（约 25%）", "value": "Q" },
+        { "title": "高（约 30%）", "value": "H" }
+      ],
+      "default": "M",
+      "description": "容错越高，二维码越密"
+    }
+  ],
+  "commands": [
+    {
+      "name": "generate",
+      "title": "生成二维码",
+      "subtitle": "文本或链接转二维码",
+      "description": "输入或粘贴文本生成二维码，历史记录保存在左侧",
+      "icon": "🔳",
+      "mode": "view",
+      "entry": "src/Qrcode.tsx",
+      "keywords": ["qrcode", "qr", "二维码", "条码", "生成二维码"]
+    }
+  ],
+  "capabilities": {
+    "clipboard": true,
+    "storage": true
+  }
+}

@@ -1,0 +1,41 @@
+plugins/com.example.plugins.qrcode/.gitignore
+  s_99c1c16da8f3ad::t_b141ce532f8495 1-4
+plugins/com.example.plugins.qrcode/package.json
+  s_99c1c16da8f3ad::t_b8adee8e5771b6 1-8
+plugins/com.example.plugins.qrcode/package-lock.json
+  s_99c1c16da8f3ad::t_f7804eb85d0fa5 1-19
+plugins/com.example.plugins.qrcode/src/Qrcode.tsx
+  s_99c1c16da8f3ad::t_f3d72049f3dfbf 312
+  s_99c1c16da8f3ad::t_3be04407856a5e 1-311,313-316,318-392
+  s_99c1c16da8f3ad::t_4732569ad8ede1 317
+marketplace.json
+  s_99c1c16da8f3ad::t_d5089becd1a132 3,30-31,59-60,85-114,146-147,180-181
+plugins/com.example.plugins.clipboard/.gitignore
+  s_99c1c16da8f3ad::t_03f81b46a6f8a1 1-4
+plugins/com.example.plugins.colorpick/.gitignore
+  s_99c1c16da8f3ad::t_bf77c5e52be201 1-4
+plugins/com.example.plugins.json/.gitignore
+  s_99c1c16da8f3ad::t_bceae59ee54a2c 1-4
+plugins/com.example.plugins.qrcode/plugin.json
+  s_99c1c16da8f3ad::t_66c5def281e461 1-45
+plugins/com.example.plugins.screen/.gitignore
+  s_99c1c16da8f3ad::t_279356897c3b5c 1-4
+plugins/com.example.plugins.tinypng/.gitignore
+  s_99c1c16da8f3ad::t_46a180059ab5be 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "f43abdc752c48f124d093f0aed541e4176585e05",
+  "prompts": {},
+  "sessions": {
+    "s_99c1c16da8f3ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2c7a9ee-8989-4651-b377-f31569c53b8e",
+        "model": "group/auto-minimax-m4"
+      },
+      "human_author": "hcl-z <1401859664@qq.com>"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:34:03.390Z",
+  "updatedAt": "2026-12-24T07:14:56.631Z",
   "plugins": [
     {
       "id": "com.example.plugins.clipboard",
@@ -9,7 +9,7 @@
       "description": "自动记录复制的文本和图片，随时搜索并再次复制",
       "author": "Example",
       "version": "1.0.0",
-      "build": 2,
+      "build": 3,
       "icon": "lucide:clipboard-list",
       "categories": [
         "Utilities"
@@ -27,8 +27,8 @@
         "插件存储"
       ],
       "downloadUrl": "https://raw.githubusercontent.com/hcl-z/knock-plugins/main/packages/com.example.plugins.clipboard.zip",
-      "hash": "32522611d13619f0e084f0b42dcd1aacc07c937efa44ae269d7ee7ad9d0149ec",
-      "size": 24149,
+      "hash": "1a4484d3859ef3d233759c46b9bb2e9def0a827f6f8ad01385f122ee7be022d7",
+      "size": 38183,
       "minRuntime": ">=0.10.0 <0.11.0"
     },
     {

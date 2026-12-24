@@ -6,7 +6,7 @@
   "description": "自动记录复制的文本和图片，随时搜索并再次复制",
   "author": "Example",
   "version": "1.0.0",
-  "build": 2,
+  "build": 3,
   "icon": "lucide:clipboard-list",
   "categories": ["Utilities"],
   "keywords": ["clipboard", "剪贴板", "历史", "history", "paste", "粘贴"],
